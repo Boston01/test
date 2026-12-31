@@ -1,0 +1,27 @@
+apiVersion: v1
+data:
+  template.sh: >
+    export EMAIL_TITLE="[Test][PRETRADE / TEST] - Daily Report"
+    yesterday="$(busybox date -d@"$(( $(busybox date +%s)-24*60*60 ))"+%d-%m-%Y)"
+    EMAIL_CONTENT=$(cat <<EOF
+    <h1>
+    Global Overview
+    </h1>
+
+    <p>
+    This email contains data from ${yesterday} 00:00:00 to ${yesterday} 23:59:59 UTC
+    </p>
+
+    $(cat /reports/global/aggregated.html)
+
+    EOF
+    )
+
+    export EMAIL_CONTENT
+kind: ConfigMap
+metadata:
+  annotations:
+    argocd.argoproj.io/tracking-id: >-
+      test:/ConfigMap:scd-development/test
+  name: test
+  namespace: test
