@@ -43,13 +43,9 @@ spec:
         job-name: test-29978340
     spec:
       containers:
-        - args:
-            - |
-              . /template/template.sh
-              python main.py
-          command:
-            - sh
-            - '-c'
+        - command:
+            - python
+            - main.py
           env:
             - name: LOG_LEVEL
               value: DEBUG
